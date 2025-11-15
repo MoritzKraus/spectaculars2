@@ -1,6 +1,6 @@
 import { Gemini } from "RemoteServiceGateway.lspkg/HostedExternal/Gemini";
 import { GeminiTypes } from "RemoteServiceGateway.lspkg/HostedExternal/GeminiTypes";
-import { PinchButton } from "SpectaclesInteractionKit.lspkg/Components/UI/PinchButton/PinchButton";
+import { BaseButton } from "SpectaclesUIKit.lspkg/Scripts/Components/Button/BaseButton";
 
 @component
 export class TextGenerator extends BaseScriptComponent {
@@ -23,7 +23,7 @@ export class TextGenerator extends BaseScriptComponent {
   
   @input
   @label("Button/Interactable Object")
-  private buttonObject: PinchButton
+  private buttonObject: BaseButton
   @ui.group_end
   
   private gestureModule: GestureModule = require("LensStudio:GestureModule");
@@ -33,16 +33,15 @@ export class TextGenerator extends BaseScriptComponent {
     if (global.deviceInfoSystem.isEditor()) {
       // In editor, use mouse click
       this.createEvent("TapEvent").bind(() => {
-        this.generateText();
+        //this.generateText();
       });
     } 
     
-    // If button object is provided, set up interaction on it
-    if (this.buttonObject) {
-        this.buttonObject.onButtonPinched.add(() => {
-          this.generateText();
-        });
-    }
+    this.createEvent("OnStartEvent").bind(() => {
+        this.buttonObject.onTriggerUp.add(() => {
+            this.generateText();
+          });
+    })
   }
 
   /**

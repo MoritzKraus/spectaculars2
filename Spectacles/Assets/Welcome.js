@@ -26,7 +26,8 @@ function initialize() {
     audioComponent = sceneObject.createComponent("AudioComponent");
     audioComponent.isSpatial = true;
 
-    script.delayedExecute(playWelcome, 2.0); 
+
+    //script.delayedExecute(playWelcome, 2.0); 
 }
 
 // ----- 2. PUBLIC API FUNCTION -----
