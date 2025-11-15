@@ -606,7 +606,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Position: {x: 26.467810, y: 21.134697, z: -79.269188}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 10.000000, y: 10.000000, z: 10.000000}
     HasSegmentScaleCompensation: false
@@ -5193,13 +5193,13 @@
   Enabled: true
   ScriptAsset: !<reference> dbe1d244-10d6-49c4-acda-7dac03f0eb03
   ScriptInputsDefault:
-    {}
+    button: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
       scannerPrefab: !<reference.ObjectPrefab> c475918d-699f-44b3-bb86-b68c3360300d
-      button: !<MappingBased.AssignableType> d3e7650a-fd90-4d63-83d2-d4f6e6520eef
+      button: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
       counterText: !<reference.Text> ad7ee942-4070-4a27-967d-21447a52a719
   ScriptTypes:
     "":
