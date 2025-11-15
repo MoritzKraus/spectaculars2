@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/35bed8a5-72c7-4a62-980d-75b078af70a0>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 20cdf30d-e276-4e1f-9090-eea3bea734cd
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 20cdf30d-e276-4e1f-9090-eea3bea734cd
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> a1249306-d0e4-44d9-b342-0581d4615408
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/a1249306-d0e4-44d9-b342-0581d4615408>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 79970851-b640-4e59-a3ce-1e9e2e4e59a7
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    buttonObject: false
+    generateOnTap: false
+    prompt: false
+    textDisplay: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - prompt: Write a short creative story about augmented reality.
+      generateOnTap: true
+      textDisplay: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      buttonObject: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Text Generation Settings"}'
+    - '// @input string prompt = "Write a short creative story about augmented reality." {"widget":"text_area"}'
+    - '// @input bool generateOnTap = true {"label":"Generate Text On Tap"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Output"}'
+    - '// @input Component.Text textDisplay {"label":"Text Display (Output)"}'
+    - '// @input AssignableType buttonObject {"label":"Button/Interactable Object"}'
+    - '// @ui {"widget":"group_end"}'
