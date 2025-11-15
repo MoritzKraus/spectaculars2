@@ -1,0 +1,60 @@
+- !<AssetImportMetadata/fd0228df-9628-49ed-a6ea-a2328da2d762>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> 4926cfbd-98f5-443b-aee6-5d40d18b7c08
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> 4926cfbd-98f5-443b-aee6-5d40d18b7c08
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> 1f793ddc-91bc-4a91-9b0a-b7cdddfffa46
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/1f793ddc-91bc-4a91-9b0a-b7cdddfffa46>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 27dcf9db-0623-468f-aa27-96df65e02cea
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    backendUrl: false
+    calculationInterval: false
+    enableLogging: false
+    foveaSize: false
+    maxSamples: false
+    sendInterval: false
+    sendToBackend: false
+    showPercentage: false
+    smoothingFactor: false
+    textComponent: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - textComponent: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      showPercentage: false
+      maxSamples: 100
+      calculationInterval: 2
+      smoothingFactor: 0.300000
+      foveaSize: 0.400000
+      sendToBackend: true
+      backendUrl: "http://localhost:5000/api/brightness"
+      sendInterval: 10
+      enableLogging: false
+  ScriptTypes:
+    -
+      {}
