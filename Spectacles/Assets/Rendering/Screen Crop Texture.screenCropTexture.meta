@@ -1,0 +1,16 @@
+- !<AssetImportMetadata/a2d563c3-5d0c-49f6-82a6-3afc0e9f05da>
+  ImportedAssetIds:
+    Texture: !<reference> 37fa970d-c0e3-42d0-94e5-26a010fdcbd1
+  ImporterName: ScreenCropTextureImporter
+  PrimaryAsset: !<reference> 37fa970d-c0e3-42d0-94e5-26a010fdcbd1
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    {}
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000

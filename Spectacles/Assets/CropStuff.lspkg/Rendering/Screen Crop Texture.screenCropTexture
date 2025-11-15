@@ -1,0 +1,9 @@
+- !<ScreenCropTexture/cd12b01a-61d6-4671-bba2-6c3bde1a9812>
+  PackagePath: ""
+  InputTexture: !<reference> b74f2fec-f6ab-4024-a623-07fa335cd446
+  Cropping:
+    left: -1.000000
+    bottom: -1.000000
+    right: 1.000000
+    top: 1.000000
+  Rotation: 0.000000

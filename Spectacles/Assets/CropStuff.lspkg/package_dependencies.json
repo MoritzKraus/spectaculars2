@@ -1,0 +1,18 @@
+{
+    "dependencies": [
+        {
+            "assetId": "1aPW5eMfMPeP1615dXiqyN",
+            "exportId": "11b25c02-81fe-4473-9b37-06ee0ca99b9e",
+            "id": "0f7a0bbe-777c-41a5-b979-0b0430f25836",
+            "name": "SpectaclesInteractionKit",
+            "version": "0.15.0"
+        },
+        {
+            "assetId": "6t4hhnuVFexlUIGORHNqEJ",
+            "exportId": "9a948ef9-e784-4d0a-ab50-0c2fb0cdf695",
+            "id": "3531b844-8e67-4633-9afa-7f4233cbd9e2",
+            "name": "RemoteServiceGateway",
+            "version": "0.1.9"
+        }
+    ]
+}

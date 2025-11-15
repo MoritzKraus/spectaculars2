@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/100bb41a-37bc-4489-92c4-130a9b3754e0>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> e93ca8f3-c3c6-456b-ac4b-230059f6aa1a
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> e93ca8f3-c3c6-456b-ac4b-230059f6aa1a
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 71855f79-ccb5-4000-abca-df7060940d5f
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/71855f79-ccb5-4000-abca-df7060940d5f>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: e5504a9b-aee5-46e1-82cb-baedd0d757ee
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    capsuleObject: false
+    startHidden: false
+    toggleButton: false
+    toggleMode: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - capsuleObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      toggleMode: true
+      startHidden: true
+      toggleButton: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Capsule Settings"}'
+    - '// @input SceneObject capsuleObject {"label":"Capsule Object"}'
+    - '// @input bool toggleMode = true {"label":"Toggle On/Off (otherwise just shows)"}'
+    - '// @input bool startHidden = true {"label":"Start Hidden"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Button"}'
+    - '// @input AssignableType toggleButton {"label":"Toggle Button"}'
+    - '// @ui {"widget":"group_end"}'

@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/eacea9d8-ebb1-4692-8526-145275215af0>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> f6f7ec43-f6cf-4aa7-bcf1-0aede0600035
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> f6f7ec43-f6cf-4aa7-bcf1-0aede0600035
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 28031956-4df5-40c6-a2d3-277af9de7fdc
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/28031956-4df5-40c6-a2d3-277af9de7fdc>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: d66b8ff7-4dfa-4b47-8022-4a3082f9b633
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audioTrack: false
+    loopSound: false
+    playButton: false
+    volume: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - audioTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      volume: !<float> 1.000000
+      loopSound: false
+      playButton: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Audio Settings"}'
+    - '// @input Asset.AudioTrackAsset audioTrack {"label":"Sound To Play"}'
+    - '// @input float volume = 1 {"label":"Volume (0-1)"}'
+    - '// @input bool loopSound {"label":"Loop Sound"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Button"}'
+    - '// @input AssignableType playButton {"label":"Play Button"}'
+    - '// @ui {"widget":"group_end"}'

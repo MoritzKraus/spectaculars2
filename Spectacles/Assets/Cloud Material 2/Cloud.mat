@@ -1,0 +1,176 @@
+- !<Material/5ff21846-a4af-425d-9c8c-e7c406552bdf>
+  PackagePath: ""
+  PassesInfo:
+    - !<own> 7bf6b6c2-9e2d-46f1-9b3c-f20e8b0297fe
+- !<PassInfo/7bf6b6c2-9e2d-46f1-9b3c-f20e8b0297fe>
+  CachedProperties:
+    - Port_Normal_N029:
+        typeIdx: 4
+        value: {x: 0.000000, y: 0.000000, z: 0.000000}
+    - mainColor:
+        typeIdx: 5
+        value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  DepthWrite: true
+  DepthTest: true
+  DepthFunction: Always
+  TwoSided: false
+  ColorMask: {x: true, y: true, z: true, w: true}
+  CullMode: Back
+  PolygonOffset: {x: 0.000000, y: 0.000000}
+  FrustumCulling: Auto
+  FrustumCullPad: 0.000000
+  InstanceCount: 8
+  Defines:
+    - Tweak_N19
+    - Tweak_N46
+    - animated
+  BlendMode: PremultipliedAlphaAuto
+  Properties:
+    Port_AO_N029:
+      typeIdx: 4
+      value: {x: 1.000000, y: 1.000000, z: 1.000000}
+    Port_Emissive_N029:
+      typeIdx: 4
+      value: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Port_Input0_N014:
+      typeIdx: 1
+      value: 2.100000
+    Port_Input0_N043:
+      typeIdx: 1
+      value: 3.000000
+    Port_Input0_N045:
+      typeIdx: 1
+      value: 2.100000
+    Port_Input0_N054:
+      typeIdx: 1
+      value: 1.000000
+    Port_Input0_N071:
+      typeIdx: 1
+      value: 1.000000
+    Port_Input1_N002:
+      typeIdx: 1
+      value: 10000.000000
+    Port_Input1_N025:
+      typeIdx: 1
+      value: 0.050000
+    Port_Input1_N037:
+      typeIdx: 1
+      value: 1.000000
+    Port_Input1_N059:
+      typeIdx: 1
+      value: 1.000000
+    Port_Input1_N066:
+      typeIdx: 1
+      value: 0.050000
+    Port_Input1_N074:
+      typeIdx: 1
+      value: 1.000000
+    Port_Metallic_N029:
+      typeIdx: 1
+      value: 0.000000
+    Port_Multiplier_N020:
+      typeIdx: 1
+      value: 1.000000
+    Port_Multiplier_N052:
+      typeIdx: 1
+      value: -1.000000
+    Port_Multiplier_N104:
+      typeIdx: 1
+      value: -1.000000
+    Port_Offset_N050:
+      typeIdx: 1
+      value: 0.000000
+    Port_Offset_N070:
+      typeIdx: 1
+      value: 0.000000
+    Port_RangeMaxA_N005:
+      typeIdx: 1
+      value: 1.000000
+    Port_RangeMaxA_N009:
+      typeIdx: 1
+      value: 1.000000
+    Port_RangeMaxB_N005:
+      typeIdx: 1
+      value: 1.000000
+    Port_RangeMaxB_N009:
+      typeIdx: 1
+      value: 1.000000
+    Port_RangeMinA_N005:
+      typeIdx: 1
+      value: 0.000000
+    Port_RangeMinA_N009:
+      typeIdx: 1
+      value: 0.000000
+    Port_RangeMinB_N005:
+      typeIdx: 1
+      value: -1.000000
+    Port_RangeMinB_N009:
+      typeIdx: 1
+      value: -1.000000
+    Port_Roughness_N029:
+      typeIdx: 1
+      value: 0.940000
+    Port_SpecularAO_N029:
+      typeIdx: 4
+      value: {x: 1.000000, y: 1.000000, z: 1.000000}
+    Port_Value2_N003:
+      typeIdx: 1
+      value: 0.000000
+    PreviewEnabled:
+      typeIdx: 0
+      value: 0
+    Tweak_N39:
+      typeIdx: 1
+      value: 0.100000
+    cloud:
+      typeIdx: 5
+      value: {x: 0.439216, y: 0.525490, z: 0.552941, w: 1.000000}
+    instanceoffsetHi:
+      typeIdx: 1
+      value: 0.000000
+    instanceoffsetMid:
+      typeIdx: 1
+      value: 0.000000
+    intensityHi:
+      typeIdx: 1
+      value: 0.500000
+    intensityLo:
+      typeIdx: 1
+      value: 1.000000
+    intensityMid:
+      typeIdx: 1
+      value: 1.000000
+    opacity:
+      typeIdx: 1
+      value: 0.300000
+    overlayShape:
+      typeIdx: 1
+      value: 0.200000
+    scaleHi:
+      typeIdx: 1
+      value: 1.500000
+    scaleLo:
+      typeIdx: 1
+      value: 1.800000
+    scaleMid:
+      typeIdx: 1
+      value: 1.800000
+    speedHi:
+      typeIdx: 1
+      value: 0.500000
+    speedLo:
+      typeIdx: 1
+      value: 0.500000
+    speedMid:
+      typeIdx: 1
+      value: 0.500000
+    timeoffsetHi:
+      typeIdx: 1
+      value: 0.000000
+    timeoffsetLo:
+      typeIdx: 1
+      value: 0.000000
+    timeoffsetMid:
+      typeIdx: 1
+      value: 0.000000
+  Pass: !<reference> ee0a779d-b2d8-4d88-a7fb-966b246c3cd8
