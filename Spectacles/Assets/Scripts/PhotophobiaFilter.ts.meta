@@ -1,0 +1,68 @@
+- !<AssetImportMetadata/47ec3727-2a0b-4f2d-9877-ebad5445fbca>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 602ac113-a68a-408a-968a-e169bc59da28
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 602ac113-a68a-408a-968a-e169bc59da28
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> d394641d-3214-4f3a-8761-9627b2006c42
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/d394641d-3214-4f3a-8761-9627b2006c42>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 575a0c12-8a9a-463a-bed3-dd7cdb4f3950
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    blueReduction: false
+    contrastReduction: false
+    dimmingAmount: false
+    filterEnabled: false
+    overlayObject: false
+    toggleButton: false
+    warmTintStrength: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - filterEnabled: false
+      overlayObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      toggleButton: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+      dimmingAmount: 0.400000
+      warmTintStrength: 0.300000
+      blueReduction: 0.500000
+      contrastReduction: 0.400000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Filter Settings"}'
+    - '// @input bool filterEnabled {"label":"Filter Enabled"}'
+    - '// @input SceneObject overlayObject {"label":"Filter Overlay Object (Full Screen Image)"}'
+    - '// @input AssignableType toggleButton {"label":"Toggle Button"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Filter Properties"}'
+    - '// @input float dimmingAmount = 0.4 {"label":"Dimming Amount (0-1)"}'
+    - '// @input float warmTintStrength = 0.3 {"label":"Warm Tint Strength (0-1)"}'
+    - '// @input float blueReduction = 0.5 {"label":"Blue Light Reduction (0-1)"}'
+    - '// @input float contrastReduction = 0.4 {"label":"Contrast Reduction (0-1)"}'
+    - '// @ui {"widget":"group_end"}'

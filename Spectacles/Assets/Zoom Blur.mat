@@ -1,0 +1,82 @@
+- !<Material/f47272c5-8d94-43b9-8f48-8f7879733370>
+  PackagePath: ""
+  PassesInfo:
+    - !<own> cfb150d2-65e1-412e-9f78-76d0fa9586e4
+- !<PassInfo/cfb150d2-65e1-412e-9f78-76d0fa9586e4>
+  CachedProperties:
+    []
+  DepthWrite: false
+  DepthTest: false
+  DepthFunction: LessEqual
+  TwoSided: false
+  ColorMask: {x: true, y: true, z: true, w: true}
+  CullMode: Back
+  PolygonOffset: {x: 0.000000, y: 0.000000}
+  FrustumCulling: Auto
+  FrustumCullPad: 0.000000
+  InstanceCount: 1
+  Defines:
+    []
+  BlendMode: Disabled
+  Properties:
+    Port_Input0_N014:
+      typeIdx: 1
+      value: 0.000000
+    Port_Input0_N027:
+      typeIdx: 1
+      value: 0.000000
+    Port_Input0_N038:
+      typeIdx: 1
+      value: 0.000000
+    Port_Input1_N003:
+      typeIdx: 1
+      value: 0.000000
+    Port_Input1_N012:
+      typeIdx: 3
+      value: {x: 1.000000, y: 1.000000}
+    Port_Input1_N047:
+      typeIdx: 4
+      value: {x: 1.000000, y: 1.000000, z: 1.000000}
+    Port_Input1_N058:
+      typeIdx: 3
+      value: {x: 1.000000, y: 1.000000}
+    Port_Value_N005:
+      typeIdx: 1
+      value: 0.000000
+    Port_Value_N073:
+      typeIdx: 1
+      value: 0.000000
+    PreviewEnabled:
+      typeIdx: 0
+      value: 0
+    innerRadius:
+      typeIdx: 1
+      value: 0.103000
+    outerRadius:
+      typeIdx: 1
+      value: 0.340100
+    radialCenter:
+      typeIdx: 3
+      value: {x: 0.000000, y: 0.000000}
+    screenTexture:
+      typeIdx: 9
+      value:
+        id: 60c4c9bb-776b-4e73-9670-f84aed7d31dc
+        sampler:
+          filteringMode: Trilinear
+          wrapModeU: ClampToEdge
+          wrapModeV: ClampToEdge
+          wrapModeW: ClampToEdge
+          borderColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+          mipmaps: false
+        type: Texture2D
+    screenTextureTransform:
+      typeIdx: 7
+      value:
+        0: {x: 1.000000, y: 0.000000, z: 0.000000}
+        1: {x: 0.000000, y: 1.000000, z: 0.000000}
+        2: {x: 0.000000, y: 0.000000, z: 1.000000}
+    strength:
+      typeIdx: 1
+      value: 2.000000
+  Pass: !<reference> 273afae0-044d-4be1-b20a-d77b6f89e70a
