@@ -1,4 +1,5 @@
 // ----- Automatic Intro Guide -----
+// Script name: Welcome.js
 // Plays a welcome, a breathing exercise, and ends with "Let's start."
 
 // --- Intro Audio ---
@@ -24,7 +25,7 @@ function initialize() {
     audioComponent.isSpatial = true; // Make it 3D audio
 
     // Start the entire sequence after a 2-second delay
-    script.delayedExecute(playWelcome, 2.0);
+    script.delayedExecute(playWelcome, 2.0); 
 }
 
 // ----- 2. THE AUDIO SEQUENCE -----
@@ -82,5 +83,7 @@ function playClip(audioTrack, nextFunction, delay) {
     }
 }
 
-// Start the script
-initialize();
+// ----- THIS IS THE FIX -----
+// We bind our initialize function to the "Start" event
+// instead of the "Awake" event to work around the bug.
+script.createEvent("OnStartEvent").bind(initialize);
