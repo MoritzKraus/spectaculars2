@@ -3,6 +3,7 @@
   objects:
     - !<own> 00000000-0000-0065-0000-000000000064
     - !<own> 0005641c-028d-459a-0000-000000014b4d
+    - !<own> 35bac2b6-dba3-4989-981b-834648672620
     - !<own> 5aa0f98b-e799-448c-a2dc-cae5d04fa2a4
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
@@ -689,6 +690,22 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/35bac2b6-dba3-4989-981b-834648672620>
+  PrefabRemaps:
+    []
+  Name: Capsule
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 1.236319, z: -6.440366}
+    Rotation: {x: 0.000000, y: -0.000000, z: 52.924030}
+    Scale: {x: 2.050000, y: 2.050000, z: 2.050000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 7e64a0a8-44d1-420a-bf89-1f4767fa6845
+    - !<own> 9d6fffca-8397-4019-9ae2-e36fd9cdd633
 - !<SceneObject/38525cab-c9f5-4965-814b-8eb0d8b9ad55>
   PrefabRemaps:
     []
@@ -1290,7 +1307,7 @@
     - fc530e67-51dc-4b55-8306-a92acdd025f6: 43126ca5-16da-40f9-7d48-38576d9f9c44
     - fe66bb72-6c90-42c5-bc72-2915d91b4804: fa0dcbdf-ddc9-4890-6f1d-27e06da01dc6
   Name: SpectaclesInteractionKit
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -1612,6 +1629,26 @@
     - !<own> 04c2beda-4182-4b4f-8d7c-5caf67ef33bb
   Components:
     []
+- !<RenderMeshVisual/7e64a0a8-44d1-420a-bf89-1f4767fa6845>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 75224c49-fcf5-443e-b9f0-f67b4d4fe6d7
+  Mesh: !<reference> c6271e42-b240-428c-940d-c07e13b09aa7
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/7f5fe347-83fa-489d-9653-f629b6833fb9>
   PrefabRemaps:
     []
@@ -1837,6 +1874,27 @@
     - !<own> f0e33766-c981-4f7a-b17b-a50e70c8b6bc
   Components:
     []
+- !<ScriptComponent/9d6fffca-8397-4019-9ae2-e36fd9cdd633>
+  PrefabRemaps:
+    []
+  Name: Welcome
+  Enabled: true
+  ScriptAsset: !<reference> fed5a3e8-7c66-4189-bdae-fa478693bc21
+  ScriptInputsDefault:
+    delayAfterWelcome: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      welcomeAudio: !<reference.AudioTrackAsset> 5f741e88-9913-48c6-835e-91a3d5275b5f
+      letsBreatheAudio: !<reference.AudioTrackAsset> 58f7ff19-8ed3-43d5-8ce8-19fd6ee1a491
+      breathInAudio: !<reference.AudioTrackAsset> 38cef84a-f07b-499f-ab9d-2ccc58836548
+      breathOutAudio: !<reference.AudioTrackAsset> 5214ea7f-e277-4bf3-833c-e2920598f62a
+      letsStartAudio: !<reference.AudioTrackAsset> ff09127c-39cb-4185-9b8f-b714f86c75c2
+      delayAfterWelcome: !<float> 1.000000
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/a4be667c-356e-4cf4-81ef-21e3e55cb1c2>
   PrefabRemaps:
     []
