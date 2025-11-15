@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/ab18f801-d188-472b-8abf-251619e358c9>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> 9f755570-9e31-4ee2-a339-9d1e4db8f616
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> 9f755570-9e31-4ee2-a339-9d1e4db8f616
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> 2ffec0b9-6992-48da-b21b-0be6312074d0
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/2ffec0b9-6992-48da-b21b-0be6312074d0>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: d7225048-9161-4bb9-a47e-1c9ccc1dccdf
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    backendUrl: false
+    deviceTracking: false
+    enableLogging: false
+    pitchThreshold: false
+    sendInterval: false
+    sendToBackend: false
+    triggerDuration: false
+    warningTextComponent: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - warningTextComponent: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      deviceTracking: !<reference.DeviceTracking> 00000000-0000-0000-0000-000000000000
+      pitchThreshold: !<float> 20.000000
+      triggerDuration: !<float> 5.000000
+      sendToBackend: true
+      backendUrl: "http://localhost:5000/api/posture"
+      sendInterval: 30
+      enableLogging: false
+  ScriptTypes:
+    -
+      {}
