@@ -11,6 +11,7 @@
     - !<own> b6415caf-1a37-430b-86e3-c6480ad74d03
     - !<own> 93547643-a8e1-483a-be32-b9c260001ef0
     - !<own> deb62e63-e9a7-4520-9b68-1cec9777b017
+    - !<own> 1145754c-fad9-4d86-a8bf-78e61fdf21e2
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - |
@@ -528,6 +529,22 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/1145754c-fad9-4d86-a8bf-78e61fdf21e2>
+  PrefabRemaps:
+    []
+  Name: cloudguy
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 10.000000, y: 10.000000, z: 10.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 580353a2-aed5-4cb3-8a77-4fc49776afae
+    - !<own> fa5ab427-8c82-4edc-8ab4-16f8d68fcf69
 - !<SceneObject/1214e3f8-d2c5-4f4e-b2a5-8df0e19ae8d9>
   PrefabRemaps:
     []
@@ -785,6 +802,26 @@
     - !<own> 71c5da80-87e8-4569-bb83-05d6eae7cd3a
   Components:
     []
+- !<ScriptComponent/1d29b448-5fdd-499e-925c-24e2053fd9f7>
+  PrefabRemaps:
+    []
+  Name: BreathingCloud
+  Enabled: true
+  ScriptAsset: !<reference> 3d490789-8d9f-4f7e-8c0e-3f9abe05c88b
+  ScriptInputsDefault:
+    minScale: true
+    maxScale: true
+    speed: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      minScale: !<float> 1.000000
+      maxScale: !<float> 2.000000
+      speed: 0.500000
+  ScriptTypes:
+    "":
+      {}
 - !<Text/1d470720-4388-4633-baa7-7aef56f6effd>
   PrefabRemaps:
     []
@@ -2078,6 +2115,26 @@
   Components:
     - !<own> e7702797-996d-4a3e-8919-68aa9917a8c0
     - !<own> d184e476-a27a-4e4d-a007-4ecd5480e3fb
+- !<RenderMeshVisual/580353a2-aed5-4cb3-8a77-4fc49776afae>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 446d0aec-5bd5-4ecf-a984-090b768115e6
+  Mesh: !<reference> c6271e42-b240-428c-940d-c07e13b09aa7
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/58569583-8964-436f-89fb-724914330049>
   PrefabRemaps:
     []
@@ -2235,6 +2292,21 @@
     - !<own> 628cf353-489a-4680-868b-f69ef83621f2
   Components:
     []
+- !<SceneObject/5d55f94a-6d6d-4dd3-8252-94353311b5db>
+  PrefabRemaps:
+    []
+  Name: cloud
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 10.000000, y: 10.000000, z: 10.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d2599bd9-0242-451a-b243-e55f7284ae08
 - !<ScriptComponent/5e52fd8c-51df-4ccb-9517-e1d483e1f34c>
   PrefabRemaps:
     []
@@ -5462,7 +5534,7 @@
   PrefabRemaps:
     []
   Name: Frame
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: -85.000000}
@@ -5766,6 +5838,26 @@
   ScriptTypes:
     "":
       {}
+- !<RenderMeshVisual/d2599bd9-0242-451a-b243-e55f7284ae08>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 39a2ada7-e9fa-473b-8827-dd99bef3fb88
+  Mesh: !<reference> c6271e42-b240-428c-940d-c07e13b09aa7
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/d2bb2511-80e1-496e-beda-4fb07a2dd0b0>
   PrefabRemaps:
     []
@@ -6056,7 +6148,7 @@
   PrefabRemaps:
     []
   Name: cloud
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -6064,9 +6156,10 @@
     Scale: {x: 1.801652, y: 1.801652, z: 1.801652}
     HasSegmentScaleCompensation: false
   Children:
-    []
+    - !<own> 5d55f94a-6d6d-4dd3-8252-94353311b5db
   Components:
     - !<own> 5a2267f9-b342-4578-a8f2-e41b587ab1a9
+    - !<own> 1d29b448-5fdd-499e-925c-24e2053fd9f7
 - !<SceneObject/df4147aa-6f76-4744-9ee8-50c18c785502>
   PrefabRemaps:
     []
@@ -6793,6 +6886,25 @@
     - !<own> d31effe5-29e8-4d0c-a668-d9ceb05c162a
   Components:
     - !<own> 134889b0-3b29-463a-a193-4e2fdc61fa2c
+- !<ScriptComponent/fa5ab427-8c82-4edc-8ab4-16f8d68fcf69>
+  PrefabRemaps:
+    []
+  Name: clodubreather
+  Enabled: true
+  ScriptAsset: !<reference> f0d87dc1-3688-429d-8164-3c87f888c358
+  ScriptInputsDefault:
+    minScale: true
+    maxScale: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      minScale: !<float> 1.000000
+      maxScale: !<float> 2.000000
+      speed: 0.900000
+  ScriptTypes:
+    "":
+      {}
 - !<Text/fc2d9368-a4dd-40ea-be99-1cc6691ac5eb>
   PrefabRemaps:
     []

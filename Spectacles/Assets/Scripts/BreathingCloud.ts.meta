@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/0c2adecd-fa70-49b1-81df-1ed8b763ee4e>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 3d490789-8d9f-4f7e-8c0e-3f9abe05c88b
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 3d490789-8d9f-4f7e-8c0e-3f9abe05c88b
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> ebeaa62b-5d8c-4fe5-a37c-9ddd1abb9db6
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/ebeaa62b-5d8c-4fe5-a37c-9ddd1abb9db6>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 32c1a0fa-9e25-4f23-95f6-24fb292b5622
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    maxScale: false
+    minScale: false
+    speed: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - minScale: !<float> 1.000000
+      maxScale: !<float> 2.000000
+      speed: 0.500000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input number minScale = 1
+    - // @input number maxScale = 2
+    - // @input number speed = 0.5
