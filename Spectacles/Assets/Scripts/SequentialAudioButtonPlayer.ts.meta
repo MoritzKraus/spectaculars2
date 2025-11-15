@@ -1,0 +1,65 @@
+- !<AssetImportMetadata/4a80a895-12ea-4d40-8c5b-e236612de2df>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 4aecbecb-be0e-4f8d-97e9-ee406a9fbc9f
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 4aecbecb-be0e-4f8d-97e9-ee406a9fbc9f
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> f8c65b43-78f1-494d-b15b-978532faf962
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/f8c65b43-78f1-494d-b15b-978532faf962>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: eafec1bf-147b-49e1-8d75-f89650a07433
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    buttonToPress: false
+    firstAudio: false
+    secondAudio: false
+    thirdAudio: false
+    triggerButton: false
+    volume: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - firstAudio: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      secondAudio: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      thirdAudio: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      volume: !<float> 1.000000
+      triggerButton: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+      buttonToPress: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Audio Settings"}'
+    - '// @input Asset.AudioTrackAsset firstAudio {"label":"First Audio"}'
+    - '// @input Asset.AudioTrackAsset secondAudio {"label":"Second Audio"}'
+    - '// @input Asset.AudioTrackAsset thirdAudio {"label":"Third Audio"}'
+    - '// @input float volume = 1 {"label":"Volume (0-1)"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Buttons"}'
+    - '// @input AssignableType triggerButton {"label":"Trigger Button (starts sequence)"}'
+    - '// @input AssignableType_1 buttonToPress {"label":"Button To Press (pressed during sequence)"}'
+    - '// @ui {"widget":"group_end"}'

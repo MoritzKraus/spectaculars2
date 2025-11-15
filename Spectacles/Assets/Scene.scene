@@ -1802,6 +1802,7 @@
     - !<own> 4f78d9f5-e432-430d-9346-e624d6e2d698
     - !<own> e685832a-dfec-42ff-9c07-61eb9a5381a0
     - !<own> aad73928-fc85-4260-8aa0-5792d21d2e93
+    - !<own> 8626f0b1-f495-445b-80a8-ae71abe11df2
     - !<own> 7fe9bbec-18c4-480b-82be-c35a81233dd0
     - !<own> f508baa5-cbad-4dcb-9af0-2f3fa1a06557
   Components:
@@ -2148,21 +2149,6 @@
 - !<SceneObject/483b6671-1efa-4871-aec2-1437452c06eb>
   PrefabRemaps:
     []
-  Name: ButtonSoundPlayer 1
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> cf31a44c-bafd-47ed-93ec-5c9d6eb0d275
-- !<SceneObject/48d852f9-800c-40e4-b839-339ba917a17e>
-  PrefabRemaps:
-    []
   Name: ButtonSoundPlayer
   Enabled: true
   Layers: 1
@@ -2174,7 +2160,7 @@
   Children:
     []
   Components:
-    - !<own> f31575ed-b1fe-4e72-93ff-f42cc5b8a588
+    - !<own> cf31a44c-bafd-47ed-93ec-5c9d6eb0d275
 - !<Text/49060c07-0495-4fe8-97da-0784c588891c>
   PrefabRemaps:
     []
@@ -3853,6 +3839,21 @@
     - !<own> d6480cb4-ec2d-4cb7-a30e-3192368beda6
   Components:
     - !<own> 362faa28-cf78-468e-8259-25b6e05c510e
+- !<SceneObject/8626f0b1-f495-445b-80a8-ae71abe11df2>
+  PrefabRemaps:
+    []
+  Name: Button12345Start
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -1000000.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d3e7650a-fd90-4d63-83d2-d4f6e6520eef
 - !<SceneObject/86e14db4-4857-4b36-b69f-3a192b8a3a67>
   PrefabRemaps:
     []
@@ -4960,6 +4961,27 @@
     CapitalizationOverride: None
   DepthTest: false
   TwoSided: false
+- !<ScriptComponent/ad4bd712-1d66-4043-8b68-2e3a836842e9>
+  PrefabRemaps:
+    []
+  Name: SequentialAudioButtonPlayer
+  Enabled: true
+  ScriptAsset: !<reference> 4aecbecb-be0e-4f8d-97e9-ee406a9fbc9f
+  ScriptInputsDefault:
+    volume: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      firstAudio: !<reference.AudioTrackAsset> 508573dd-0bd7-4935-997d-322c6a98dfb5
+      secondAudio: !<reference.AudioTrackAsset> 9b96b4b9-c51d-4b2c-84a3-d4699129f3c7
+      thirdAudio: !<reference.AudioTrackAsset> e84bf3b0-8061-4d74-a496-0dc76427735f
+      volume: !<float> 1.000000
+      triggerButton: !<MappingBased.AssignableType> 0e143f13-1780-4f70-97da-934352a5a714
+      buttonToPress: !<MappingBased.AssignableType_1> d3e7650a-fd90-4d63-83d2-d4f6e6520eef
+  ScriptTypes:
+    "":
+      {}
 - !<Text/ad7ee942-4070-4a27-967d-21447a52a719>
   PrefabRemaps:
     []
@@ -5177,7 +5199,7 @@
   ScriptInputs:
     "":
       scannerPrefab: !<reference.ObjectPrefab> c475918d-699f-44b3-bb86-b68c3360300d
-      button: !<MappingBased.AssignableType> ba088e09-26a7-4a0a-851c-6cd1a6e9e7db
+      button: !<MappingBased.AssignableType> d3e7650a-fd90-4d63-83d2-d4f6e6520eef
       counterText: !<reference.Text> ad7ee942-4070-4a27-967d-21447a52a719
   ScriptTypes:
     "":
@@ -5288,12 +5310,12 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
-    - !<own> 48d852f9-800c-40e4-b839-339ba917a17e
     - !<own> 483b6671-1efa-4871-aec2-1437452c06eb
     - !<own> e17875fa-ce37-4a11-b923-14bd976c8270
     - !<own> 0fb877be-cf5b-46f1-863b-982558dec9d1
     - !<own> b713dd19-caf7-4c47-adc0-d6ff8625ec81
     - !<own> dba575c7-5c04-4211-ab93-9dc4fecf1d5b
+    - !<own> f9913392-72c0-4cc5-8166-28d2eb71a0c4
   Components:
     []
 - !<SceneObject/b713dd19-caf7-4c47-adc0-d6ff8625ec81>
@@ -6585,6 +6607,48 @@
     - !<own> c6686cce-7456-42c6-98e1-fa0d0957f6f2
   Components:
     []
+- !<ScriptComponent/d3e7650a-fd90-4d63-83d2-d4f6e6520eef>
+  PrefabRemaps:
+    []
+  Name: RoundButton
+  Enabled: true
+  ScriptAsset: !<reference> ecf4e352-5db4-4239-8a5e-c4c517a0f03c
+  ScriptInputsDefault:
+    _renderOrder: true
+    _inactive: true
+    _playAudio: true
+    _style: true
+    _toggleable: true
+    _defaultToOn: true
+    addCallbacks: true
+    triggerUpCallbacks: true
+    triggerDownCallbacks: true
+    onValueChangeCallbacks: true
+    onFinishedCallbacks: true
+    _width: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      _renderOrder: 0
+      _inactive: false
+      _playAudio: false
+      _style: PrimaryNeutral
+      _toggleable: false
+      _defaultToOn: false
+      addCallbacks: false
+      triggerUpCallbacks:
+        []
+      triggerDownCallbacks:
+        []
+      onValueChangeCallbacks:
+        []
+      onFinishedCallbacks:
+        []
+      _width: !<float> 4.000000
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/d49e53fd-5223-490f-adca-20dcdfaf0f55>
   PrefabRemaps:
     []
@@ -7362,26 +7426,6 @@
   ScriptTypes:
     "":
       {}
-- !<ScriptComponent/f31575ed-b1fe-4e72-93ff-f42cc5b8a588>
-  PrefabRemaps:
-    []
-  Name: ButtonSoundPlayer
-  Enabled: true
-  ScriptAsset: !<reference> f6f7ec43-f6cf-4aa7-bcf1-0aede0600035
-  ScriptInputsDefault:
-    volume: true
-    loopSound: true
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      audioTrack: !<reference.AudioTrackAsset> 5f741e88-9913-48c6-835e-91a3d5275b5f
-      volume: !<float> 1.000000
-      loopSound: false
-      playButton: !<MappingBased.AssignableType> 0e143f13-1780-4f70-97da-934352a5a714
-  ScriptTypes:
-    "":
-      {}
 - !<Text/f3e0f8f3-ebce-44d6-b966-f9a03a3f43d2>
   PrefabRemaps:
     []
@@ -7579,6 +7623,21 @@
     - !<own> d31effe5-29e8-4d0c-a668-d9ceb05c162a
   Components:
     - !<own> 134889b0-3b29-463a-a193-4e2fdc61fa2c
+- !<SceneObject/f9913392-72c0-4cc5-8166-28d2eb71a0c4>
+  PrefabRemaps:
+    []
+  Name: SequentialAudioButtonPlayer
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ad4bd712-1d66-4043-8b68-2e3a836842e9
 - !<ScriptComponent/fa5ab427-8c82-4edc-8ab4-16f8d68fcf69>
   PrefabRemaps:
     []
