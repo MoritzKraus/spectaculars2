@@ -1,4 +1,3 @@
-import { ToggleButton } from "SpectaclesInteractionKit.lspkg/Components/UI/ToggleButton/ToggleButton";
 import { SIK } from "SpectaclesInteractionKit.lspkg/SIK";
 import { BaseButton } from "SpectaclesUIKit.lspkg/Scripts/Components/Button/BaseButton";
 
@@ -9,9 +8,13 @@ export class PictureController extends BaseScriptComponent {
   @input 
   private button : BaseButton;
 
-  private static captureCount: number = 0;
-  private static isCapturingEnabled: boolean = false;
-  private static readonly MAX_CAPTURES: number = 5;
+  @input
+  counterText : Text;
+
+  private captureCount: number = 0;
+  private isCapturingEnabled: boolean = false;
+  private readonly MAX_CAPTURES: number = 5;
+  private static instance: PictureController = null;
 
   private isEditor = global.deviceInfoSystem.isEditor();
 
@@ -22,12 +25,13 @@ export class PictureController extends BaseScriptComponent {
   private rightDown = false;
 
   onAwake() {
+    PictureController.instance = this;
     this.rightHand.onPinchUp.add(this.rightPinchUp);
     this.rightHand.onPinchDown.add(this.rightPinchDown);
     this.leftHand.onPinchUp.add(this.leftPinchUp);
     this.leftHand.onPinchDown.add(this.leftPinchDown);
     this.button.onTriggerUp.add(() => {
-      PictureController.isCapturingEnabled = true;
+      this.enableCapturing();
     });
     if (this.isEditor) {
       this.createEvent("TouchStartEvent").bind(this.editorTest.bind(this));
@@ -79,29 +83,39 @@ export class PictureController extends BaseScriptComponent {
   }
 
   createScanner() {
-    if (!PictureController.isCapturingEnabled) {
+    if (!this.isCapturingEnabled) {
       return;
     }
     var scanner = this.scannerPrefab.instantiate(this.getSceneObject());
   }
 
-  public static enableCapturing() {
-    PictureController.isCapturingEnabled = true;
-    PictureController.captureCount = 0;
+  public enableCapturing() {
+    this.isCapturingEnabled = true;
+    this.captureCount = 0;
+    this.updateCounterText();
   }
 
-  public static disableCapturing() {
-    PictureController.isCapturingEnabled = false;
+  public disableCapturing() {
+    this.isCapturingEnabled = false;
   }
 
-  public static incrementCaptureCount() {
-    PictureController.captureCount++;
-    if (PictureController.captureCount >= PictureController.MAX_CAPTURES) {
-      PictureController.disableCapturing();
+  public incrementCaptureCount() {
+    this.captureCount++;
+    this.updateCounterText();
+    if (this.captureCount >= this.MAX_CAPTURES) {
+      this.disableCapturing();
     }
   }
 
-  public static isCapturingActive(): boolean {
-    return PictureController.isCapturingEnabled;
+  public isCapturingActive(): boolean {
+    return this.isCapturingEnabled;
+  }
+
+  public static getInstance(): PictureController {
+    return PictureController.instance;
+  }
+
+  private updateCounterText() {
+    this.counterText.text = "Identified " + this.captureCount + " objects";
   }
 }

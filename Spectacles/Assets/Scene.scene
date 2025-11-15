@@ -1626,7 +1626,7 @@
   PrefabRemaps:
     []
   Name: DebugText
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 15.832241, z: -80.000000}
@@ -3564,7 +3564,7 @@
 - !<SceneObject/8f0f8de9-5cdb-4e93-b812-96fa42d22dd0>
   PrefabRemaps:
     []
-  Name: Object 1
+  Name: CounterText
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
@@ -3829,7 +3829,7 @@
   PrefabRemaps:
     []
   Name: Object 0
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -4494,6 +4494,7 @@
     "":
       scannerPrefab: !<reference.ObjectPrefab> c475918d-699f-44b3-bb86-b68c3360300d
       button: !<MappingBased.AssignableType> ba088e09-26a7-4a0a-851c-6cd1a6e9e7db
+      counterText: !<reference.Text> ad7ee942-4070-4a27-967d-21447a52a719
   ScriptTypes:
     "":
       {}
@@ -6269,7 +6270,7 @@
   PrefabRemaps:
     []
   Name: RoundButton
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: -5.000000, z: 0.000000}

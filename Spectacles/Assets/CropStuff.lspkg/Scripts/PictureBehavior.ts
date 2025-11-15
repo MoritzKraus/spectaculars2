@@ -47,7 +47,8 @@ export class PictureBehavior extends BaseScriptComponent {
     this.picAnchorTrans = this.picAnchorObj.getTransform();
     this.circleTrans = this.circleObjs.map((obj) => obj.getTransform());
 
-    if (!PictureController.isCapturingActive()) {
+    var controller = PictureController.getInstance();
+    if (!controller || !controller.isCapturingActive()) {
       return;
     }
 
@@ -77,7 +78,16 @@ export class PictureBehavior extends BaseScriptComponent {
           (response) => {
             this.loadingObj.enabled = false;
             this.loadCaption(response);
-            PictureController.incrementCaptureCount();
+            var controller = PictureController.getInstance();
+            if (controller) {
+              controller.incrementCaptureCount();
+            }
+            // Destroy scanner after 3 seconds
+            var destroyEvent = this.createEvent("DelayedCallbackEvent");
+            destroyEvent.bind(() => {
+              this.getSceneObject().destroy();
+            });
+            destroyEvent.reset(3);
           }
         );
       });
@@ -133,7 +143,8 @@ export class PictureBehavior extends BaseScriptComponent {
 
   private processImage() {
     if (this.updateEvent != null) {
-      if (!PictureController.isCapturingActive()) {
+      var controller = PictureController.getInstance();
+      if (!controller || !controller.isCapturingActive()) {
         return;
       }
       //remove all events
@@ -158,7 +169,16 @@ export class PictureBehavior extends BaseScriptComponent {
         (response) => {
           this.loadingObj.enabled = false;
           this.loadCaption(response);
-          PictureController.incrementCaptureCount();
+          var controller = PictureController.getInstance();
+          if (controller) {
+            controller.incrementCaptureCount();
+          }
+          // Destroy scanner after 3 seconds
+          var destroyEvent = this.createEvent("DelayedCallbackEvent");
+          destroyEvent.bind(() => {
+            this.getSceneObject().destroy();
+          });
+          destroyEvent.reset(3);
         }
       );
     }

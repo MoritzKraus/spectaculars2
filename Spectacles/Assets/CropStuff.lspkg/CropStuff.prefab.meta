@@ -540,12 +540,14 @@
   ScriptAsset: !<reference> dbe1d244-10d6-49c4-acda-7dac03f0eb03
   ScriptInputsDefault:
     button: true
+    counterText: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
       scannerPrefab: !<reference.ObjectPrefab> c475918d-699f-44b3-bb86-b68c3360300d
       button: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+      counterText: !<reference.Text> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     "":
       {}

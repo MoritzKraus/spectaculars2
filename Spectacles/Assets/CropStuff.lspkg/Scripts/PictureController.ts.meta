@@ -27,6 +27,7 @@
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
     button: false
+    counterText: false
     scannerPrefab: false
   ScriptTypesHidden:
     {}
@@ -39,9 +40,11 @@
   DefaultScriptInputs:
     - scannerPrefab: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
       button: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+      counterText: !<reference.Text> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
   InputLines:
     - // @input Asset.ObjectPrefab scannerPrefab
     - // @input AssignableType button
+    - // @input Component.Text counterText
