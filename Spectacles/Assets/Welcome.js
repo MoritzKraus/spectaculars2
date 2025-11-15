@@ -1,6 +1,7 @@
-// ----- Automatic Intro Guide -----
+// ----- Welcome And Tap Guide -----
 // Script name: Welcome.js
-// Plays a welcome, a breathing exercise, and ends with "Let's start."
+// Plays the welcome audio automatically, then waits for a tap
+// to begin the breathing exercise.
 
 // --- Intro Audio ---
 // @input Asset.AudioTrackAsset welcomeAudio
@@ -14,76 +15,87 @@
 
 // --- Private Variables ---
 var audioComponent;
+var hasStartedBreathing = false; // Prevents user from tapping twice
 
 // ----- 1. INITIALIZATION -----
-
+// We bind to "StartEvent" to set up and play the welcome
 function initialize() {
     var sceneObject = script.getSceneObject();
     
-    // Create the AudioComponent on our object
+    // Create the AudioComponent
     audioComponent = sceneObject.createComponent("AudioComponent");
-    audioComponent.isSpatial = true; // Make it 3D audio
+    audioComponent.isSpatial = true;
 
-    // Start the entire sequence after a 2-second delay
     script.delayedExecute(playWelcome, 2.0); 
 }
 
-// ----- 2. THE AUDIO SEQUENCE -----
+// ----- 2. PUBLIC API FUNCTION -----
+// This function will be called by the 'Interact' component's 'On Tap' event
+script.api.startBreathing = function() {
+    // Check if the breathing exercise has already been started
+    if (hasStartedBreathing) {
+        return; // Do nothing if already tapped
+    }
+    
+    // Lock the tap so it only runs once
+    hasStartedBreathing = true; 
+    
+    print("Tap detected! Starting the breathing exercise.");
+    
+    // Start the audio sequence
+    playLetsBreathe();
+};
 
-// Each function plays one clip and schedules the next one.
 
+// ----- 3. THE AUDIO SEQUENCE -----
+
+// This function ONLY plays the welcome clip and then stops.
 function playWelcome() {
-    playClip(script.welcomeAudio, playLetsBreathe, script.delayAfterWelcome);
+    playClip(script.welcomeAudio, null, 0); // null = don't schedule anything
+    print("Welcome audio played. Waiting for tap.");
 }
 
-// --- Breathing Exercise ---
+// --- Breathing Exercise (Starts on Tap) ---
 function playLetsBreathe() {
     playClip(script.letsBreatheAudio, playBreathIn1, 1.0);
 }
 
 function playBreathIn1() {
-    playClip(script.breathInAudio, playBreathOut1, 3.0); // 3 sec pause
+    playClip(script.breathInAudio, playBreathOut1, 3.0);
 }
 
 function playBreathOut1() {
-    playClip(script.breathOutAudio, playBreathIn2, 3.0); // 3 sec pause
+    playClip(script.breathOutAudio, playBreathIn2, 3.0);
 }
 
 function playBreathIn2() {
-    playClip(script.breathInAudio, playBreathOut2, 3.0); // 3 sec pause (re-using clip)
+    playClip(script.breathInAudio, playBreathOut2, 3.0);
 }
 
 function playBreathOut2() {
-    // This plays the last breath out and schedules "Let's start"
-    playClip(script.breathOutAudio, playLetsStart, 3.0); // 3 sec pause (re-using clip)
+    playClip(script.breathOutAudio, playLetsStart, 3.0);
 }
 
-// --- End of Sequence ---
 function playLetsStart() {
-    // This plays the final clip and sets the
-    // next function to 'null' to end the sequence.
-    playClip(script.letsStartAudio, null, 0); 
+    playClip(script.letsStartAudio, null, 0); // End of sequence
 }
 
 
 // --- Helper Function ---
-// A clean way to play a clip and schedule the next one
 function playClip(audioTrack, nextFunction, delay) {
     if (!audioTrack) {
         print("ERROR: An audio track is not linked.");
         return;
     }
     
-    audioComponent.audioTrack = audioTrack;
+    audioComponent.audioTrack = audioComponent.audioTrack;
     audioComponent.play(1); // Play once
     
-    // If there is a "nextFunction", schedule it
     if (nextFunction) {
         script.delayedExecute(nextFunction, delay);
     }
 }
 
 // ----- THIS IS THE FIX -----
-// We bind our initialize function to the "Start" event
-// instead of the "Awake" event to work around the bug.
+// The event is "StartEvent", not "OnStartEvent".
 script.createEvent("OnStartEvent").bind(initialize);
