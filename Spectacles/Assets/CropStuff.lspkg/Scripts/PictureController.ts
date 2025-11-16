@@ -39,7 +39,7 @@ export class PictureController extends BaseScriptComponent {
     this.button.onTriggerUp.add(() => {
         // Create a delayed callback event with 2 second delay
         const delayedEvent = this.createEvent("DelayedCallbackEvent");
-        delayedEvent.reset(32.0); // 2 seconds delay
+        delayedEvent.reset(38.0); // 2 seconds delay
         delayedEvent.bind(() => {
           this.enableCapturing();
         });
@@ -132,6 +132,6 @@ export class PictureController extends BaseScriptComponent {
   }
 
   private updateCounterText() {
-    this.counterText.text = "Identified " + this.captureCount + " objects";
+    this.counterText.text = "Identify 5 objects in the environement by pinching them and saying them out loud. Identified " + this.captureCount + " objects";
   }
 }
