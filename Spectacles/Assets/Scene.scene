@@ -24,7 +24,7 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
-    []
+    - !<own> adab891b-f41b-4ca8-8e56-55c8927ad1d6
   Components:
     - !<own> 00000000-0000-0065-0000-000000000065
     - !<own> e5553c8a-0b7e-4ef4-92d9-3e1318fb82c1
@@ -56,7 +56,7 @@
   OitLayers: NoOit
   RenderTarget: !<reference> 923415f5-4245-4675-ade1-6d69d6d23e71
   DepthStencilRenderTarget: !<reference> 00000000-0000-0000-0000-000000000000
-  MaskTexture: !<reference> 00000000-0000-0000-0000-000000000000
+  MaskTexture: !<reference> 996c6f4e-b2ad-4117-9e3e-3db82e6e97f5
   RayTracing: !<reference> 00000000-0000-0000-0000-000000000000
   DevicePropertiesSource: !<reference> 00000000-0000-0000-0000-000000000000
 - !<SceneObject/0005641c-028d-459a-0000-000000014b4d>
@@ -686,6 +686,40 @@
       mouseTargetingMode: !<float> 2.000000
       moveInDepth: false
       moveInDepthAmount: !<float> 5.000000
+  ScriptTypes:
+    "":
+      {}
+- !<ScriptComponent/330ff9a5-7588-4d74-a469-b5bb24a9f7ca>
+  PrefabRemaps:
+    []
+  Name: Brightness
+  Enabled: true
+  ScriptAsset: !<reference> 4926cfbd-98f5-443b-aee6-5d40d18b7c08
+  ScriptInputsDefault:
+    textComponent: true
+    calculationInterval: true
+    smoothingFactor: true
+    brightnessThreshold: true
+    triggerDuration: true
+    alertFrameObject: true
+    alertSoundVolume: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      textComponent: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      deviceCameraTexture: !<reference.Texture> 996c6f4e-b2ad-4117-9e3e-3db82e6e97f5
+      showPercentage: true
+      maxSamples: 500
+      calculationInterval: 2
+      smoothingFactor: 0.300000
+      foveaSize: 0.300000
+      brightnessThreshold: 0.500000
+      triggerDuration: !<float> 5.000000
+      enableLogging: true
+      alertFrameObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      alertSound: !<reference.AudioTrackAsset> edad7d53-55da-40b1-9025-fad0e7207862
+      alertSoundVolume: !<float> 1.000000
   ScriptTypes:
     "":
       {}
@@ -1913,6 +1947,21 @@
     - !<own> 10568179-3897-4527-83b6-b6018cff9f28
   Components:
     []
+- !<SceneObject/adab891b-f41b-4ca8-8e56-55c8927ad1d6>
+  PrefabRemaps:
+    []
+  Name: Brightness
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 330ff9a5-7588-4d74-a469-b5bb24a9f7ca
 - !<SceneObject/adc75353-1cbe-476e-a85f-d1f14ed9eeed>
   PrefabRemaps:
     []

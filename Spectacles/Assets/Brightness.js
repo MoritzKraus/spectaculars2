@@ -1,19 +1,23 @@
 /**
- * Brightness Calculator for Lens Studio (Performance Optimized)
- * Calculates WCAG Relative Luminance in real-time and sends to Python backend
+ * Brightness Calculator for Lens Studio (Using ProceduralTextureProvider)
+ * Calculates WCAG Relative Luminance in real-time
  * 
- * Uses global.scene.liveTarget to access the live camera feed
+ * Uses ProceduralTextureProvider.getPixels() to read pixel values from camera texture
+ * This is the recommended way to access pixel data in Lens Studio
  * 
  * @input Component.Text textComponent
+ * @input Asset.Texture deviceCameraTexture  // Device Camera Texture (from Resources)
  * @input bool showPercentage = false
  * @input int maxSamples = 100 {"widget":"slider", "min":25, "max":500, "step":25}
  * @input int calculationInterval = 2 {"widget":"slider", "min":1, "max":10, "step":1}
  * @input float smoothingFactor = 0.3 {"widget":"slider", "min":0.0, "max":1.0, "step":0.1}
  * @input float foveaSize = 0.4 {"widget":"slider", "min":0.1, "max":0.8, "step":0.05}
- * @input bool sendToBackend = true
- * @input string backendUrl = "http://localhost:5000/api/brightness"
- * @input int sendInterval = 10 {"widget":"slider", "min":1, "max":60, "step":1}
+ * @input float brightnessThreshold = 0.5 {"widget":"slider", "min":0.0, "max":1.0, "step":0.05}
+ * @input float triggerDuration = 5.0 {"widget":"slider", "min":1.0, "max":30.0, "step":0.5}
  * @input bool enableLogging = false
+ * @input SceneObject alertFrameObject  // Frame to show when alert triggers
+ * @input Asset.AudioTrackAsset alertSound  // Sound to play when alert triggers
+ * @input float alertSoundVolume = 1.0 {"widget":"slider", "min":0.0, "max":1.0, "step":0.1}  // Volume for alert sound
  */
 
 // WCAG Relative Luminance coefficients
@@ -21,22 +25,121 @@ const WCAG_R = 0.2126;
 const WCAG_G = 0.7152;
 const WCAG_B = 0.0722;
 
+// Global alert boolean - shared across all scripts
+// Access from other scripts: global.alert
+if (typeof global.alert === 'undefined') {
+    global.alert = false;
+}
+
 // Global state
 var state = {
     value: 0.0,
     smoothedValue: 0.0,
     frameCount: 0,
     lastCalculatedFrame: 0,
-    lastSentFrame: 0,
-    lastSentTime: 0,
     textureWidth: 0,
     textureHeight: 0,
-    cachedSamples: []  // Pre-calculated sample positions
+    cachedSamples: [],  // Pre-calculated sample positions
+    // Note: ProceduralTextureProvider is now created fresh each frame
+    // Brightness trigger state
+    isOverThreshold: false,
+    overThresholdDuration: 0.0,
+    lastUpdateTime: 0.0,
+    triggerActive: false,
+    hasTriggered: false  // Track if trigger has fired for this session
 };
 
-// Initialize - check if liveTarget is available
-if (!global.scene || !global.scene.liveTarget) {
-    print("WARNING: BrightnessCalculator - global.scene.liveTarget not available. Waiting for camera...");
+// Initialize ProceduralTextureProvider
+function initialize() {
+    // Try to get camera texture from input or liveTarget
+    var cameraTexture = null;
+    
+    if (script.deviceCameraTexture) {
+        cameraTexture = script.deviceCameraTexture;
+        print("BrightnessCalculator: Using deviceCameraTexture input");
+    } else {
+        print("WARNING: BrightnessCalculator - No camera texture available!");
+        print("Please assign deviceCameraTexture input or ensure liveTarget is available");
+    }
+    
+    if (cameraTexture) {
+        try {
+            // Get texture dimensions for sample position generation
+            state.textureWidth = cameraTexture.getWidth();
+            state.textureHeight = cameraTexture.getHeight();
+            state.cachedSamples = generateSamplePositions(state.textureWidth, state.textureHeight, script.maxSamples);
+            print("BrightnessCalculator initialized successfully. Texture size: " + state.textureWidth + "x" + state.textureHeight);
+            print("Note: ProceduralTextureProvider will be created fresh each frame for accurate readings");
+        } catch (e) {
+            print("ERROR: BrightnessCalculator - Failed to initialize: " + e.toString());
+        }
+    }
+}
+
+// Initialize on script load
+initialize();
+
+// Initialize time tracking
+state.lastUpdateTime = getTime();
+
+// Initialize alert frame to be hidden at startup
+if (script.alertFrameObject) {
+    script.alertFrameObject.enabled = false;
+}
+
+// Initialize audio component for alert sound
+var alertAudioComponent = null;
+if (script.alertSound) {
+    try {
+        alertAudioComponent = script.getSceneObject().createComponent("Component.AudioComponent");
+        if (script.enableLogging) {
+            print("[BrightnessCalculator] Alert audio component initialized");
+        }
+    } catch (e) {
+        print("[BrightnessCalculator] Error creating audio component: " + e.toString());
+    }
+}
+
+/**
+ * Trigger function called when brightness is over threshold for triggerDuration
+ * Override this or connect to your trigger mechanism
+ */
+function onBrightnessTrigger() {
+    // This is called when brightness threshold is exceeded for triggerDuration
+    print("[BrightnessCalculator] TRIGGER: Brightness has been over " + 
+          script.brightnessThreshold.toFixed(2) + " for " + 
+          state.overThresholdDuration.toFixed(1) + " seconds");
+
+    // Set global alert flag
+    global.alert = true;
+    
+    // Directly show the alert frame if assigned
+    if (script.alertFrameObject) {
+        script.alertFrameObject.enabled = true;
+        if (script.enableLogging) {
+            print("[BrightnessCalculator] Alert frame shown");
+        }
+    }
+    
+    // Play alert sound if assigned
+    if (script.alertSound && alertAudioComponent) {
+        try {
+            alertAudioComponent.audioTrack = script.alertSound;
+            alertAudioComponent.volume = script.alertSoundVolume;
+            alertAudioComponent.play(1);  // Play once
+            if (script.enableLogging) {
+                print("[BrightnessCalculator] Alert sound played");
+            }
+        } catch (e) {
+            print("[BrightnessCalculator] Error playing alert sound: " + e.toString());
+        }
+    }
+    
+    // You can add custom trigger logic here:
+    // - Dim lights
+    // - Show warning
+    // - Trigger other scripts
+    // etc.
 }
 
 /**
@@ -134,140 +237,89 @@ function generateSamplePositions(width, height, maxSamples) {
 }
 
 /**
- * Sample texture and calculate average brightness (optimized)
- * Uses ProceduralTextureProvider to access pixel data
- * @param {Texture} texture Camera texture to sample
+ * Calculate brightness using ProceduralTextureProvider.getPixels()
+ * This is the recommended way to read pixel values in Lens Studio
  * @returns {number} Average brightness (0.0 to 1.0)
  */
-function calculateFrameBrightness(texture) {
-    if (!texture) {
-        return 0.0;
+function calculateFrameBrightness() {
+    // Get fresh camera texture each frame to ensure we're reading current frame
+    var cameraTexture = script.deviceCameraTexture;
+    if (!cameraTexture) {
+        return state.smoothedValue > 0 ? state.smoothedValue : 0.0;
     }
     
-    var width = texture.getWidth();
-    var height = texture.getHeight();
-    
-    // Recalculate sample positions if texture size changed
-    if (width !== state.textureWidth || height !== state.textureHeight || state.cachedSamples.length === 0) {
-        state.textureWidth = width;
-        state.textureHeight = height;
-        state.cachedSamples = generateSamplePositions(width, height, script.maxSamples);
-    }
-    
-    // Try to access ProceduralTextureProvider from texture's control property first
-    // (for textures that already have a ProceduralTextureProvider)
-    var proceduralTexture = null;
-    
-    // Method 1: Check if texture already has ProceduralTextureProvider
-    if (texture.control && texture.control.getPixelsFloat32) {
-        proceduralTexture = texture.control;
-    } else {
-        // Method 2: Try to create ProceduralTextureProvider from texture
-        // Note: This may not work with live camera textures on all platforms
-        try {
-            var proceduralTextureAsset = ProceduralTextureProvider.createFromTexture(texture);
-            if (proceduralTextureAsset && proceduralTextureAsset.control) {
-                proceduralTexture = proceduralTextureAsset.control;
-            }
-        } catch (e) {
-            if (script.enableLogging) {
-                print("[BrightnessCalculator] Error creating ProceduralTexture: " + e.toString());
-            }
-            // Return 0 if we can't access pixel data
-            return 0.0;
+    // Recreate ProceduralTextureProvider each frame to get fresh pixel data
+    // This ensures we're reading the current frame, not a cached one
+    var proceduralTexture;
+    try {
+        proceduralTexture = ProceduralTextureProvider.createFromTexture(cameraTexture);
+    } catch (e) {
+        if (script.enableLogging && state.frameCount % 60 === 0) {
+            print("[BrightnessCalculator] Error creating ProceduralTextureProvider: " + e.toString());
         }
+        return state.smoothedValue > 0 ? state.smoothedValue : 0.0;
     }
     
-    if (!proceduralTexture || !proceduralTexture.getPixelsFloat32) {
-        if (script.enableLogging) {
-            print("[BrightnessCalculator] ProceduralTextureProvider not available - pixel access not supported for this texture type");
-        }
-        return 0.0;
+    if (!proceduralTexture || !proceduralTexture.control) {
+        return state.smoothedValue > 0 ? state.smoothedValue : 0.0;
+    }
+    
+    // Update texture dimensions if they changed
+    var textureWidth = cameraTexture.getWidth();
+    var textureHeight = cameraTexture.getHeight();
+    
+    if (textureWidth !== state.textureWidth || textureHeight !== state.textureHeight || state.cachedSamples.length === 0) {
+        state.textureWidth = textureWidth;
+        state.textureHeight = textureHeight;
+        state.cachedSamples = generateSamplePositions(textureWidth, textureHeight, script.maxSamples);
     }
     
     var totalBrightness = 0.0;
-    var sampleCount = state.cachedSamples.length;
-    var successfulSamples = 0;
+    var validSamples = 0;
+    var pixelData = new Uint8Array(4);  // RGBA array
     
-    // Sample pixels using getPixelsFloat32
-    // We'll sample 1x1 regions for each sample point
-    var pixelData = new Float32Array(4); // RGBA
-    
-    for (var i = 0; i < sampleCount; i++) {
+    // Sample using pre-calculated positions
+    for (var i = 0; i < state.cachedSamples.length; i++) {
         var samplePos = state.cachedSamples[i];
         
-        // Convert normalized coordinates to pixel coordinates
-        var pixelX = Math.floor(samplePos.x * width);
-        var pixelY = Math.floor(samplePos.y * height);
-        
-        // Clamp to valid range
-        pixelX = Math.max(0, Math.min(width - 1, pixelX));
-        pixelY = Math.max(0, Math.min(height - 1, pixelY));
-        
         try {
-            // Get pixel color at sample position (1x1 region)
-            proceduralTexture.getPixelsFloat32(pixelX, pixelY, 1, 1, pixelData);
+            // Convert normalized coordinates to pixel coordinates
+            var pixelX = Math.floor(samplePos.x * textureWidth);
+            var pixelY = Math.floor(samplePos.y * textureHeight);
             
-            // pixelData is RGBA, values are 0-1 for Float32
-            var r = pixelData[0];
-            var g = pixelData[1];
-            var b = pixelData[2];
+            // Ensure coordinates are within bounds
+            pixelX = Math.max(0, Math.min(textureWidth - 1, pixelX));
+            pixelY = Math.max(0, Math.min(textureHeight - 1, pixelY));
             
-            // Calculate brightness
+            // Read pixel using ProceduralTextureProvider.getPixels()
+            // getPixels(x, y, width, height, dataArray)
+            proceduralTexture.control.getPixels(pixelX, pixelY, 1, 1, pixelData);
+            
+            // Pixel data is in 0-255 range, normalize to 0-1
+            var r = pixelData[0] / 255.0;
+            var g = pixelData[1] / 255.0;
+            var b = pixelData[2] / 255.0;
+            
+            // Calculate brightness using WCAG formula
             var pixelBrightness = calculateBrightness(r, g, b);
             totalBrightness += pixelBrightness;
-            successfulSamples++;
-        } catch (e) {
-            if (script.enableLogging && i === 0) {
-                print("[BrightnessCalculator] Error sampling pixel: " + e.toString());
+            validSamples++;
+        } catch (error) {
+            // Skip this sample if reading fails
+            if (script.enableLogging && i === 0 && state.frameCount % 60 === 0) {
+                print("[BrightnessCalculator] Error reading pixel: " + error.toString());
             }
-            // Skip this sample if there's an error
         }
     }
     
-    // Return average brightness (only from successful samples)
-    return successfulSamples > 0 ? totalBrightness / successfulSamples : 0.0;
-}
-
-/**
- * Send brightness data to Python backend using global.http
- * @param {number} brightness Brightness value to send
- */
-function sendBrightnessToBackend(brightness) {
-    if (!script.sendToBackend || !script.backendUrl) {
-        return;
+    // Return average brightness (only from valid samples)
+    if (validSamples === 0) {
+        return state.smoothedValue > 0 ? state.smoothedValue : 0.0;
     }
     
-    try {
-        // Create payload
-        var payload = {
-            brightness: brightness,
-            timestamp: new Date().toISOString(),
-            frame: state.frameCount,
-            device: "spectacles"
-        };
-        
-        // Use Lens Studio's global.http API
-        var options = {
-            headers: { "Content-Type": "application/json" }
-        };
-        
-        global.http.post(
-            script.backendUrl,
-            JSON.stringify(payload),
-            options,
-            function(response) {
-                if (script.enableLogging) {
-                    print("[BrightnessCalculator] Sent brightness " + brightness.toFixed(4) + " to backend. Response: " + response);
-                }
-                state.lastSentTime = getTime();
-            }
-        );
-        
-    } catch (error) {
-        print("[BrightnessCalculator] Error sending to backend: " + error.toString());
-    }
+    return totalBrightness / validSamples;
 }
+
 
 // Cache for text display to avoid string operations every frame
 var cachedText = "";
@@ -277,33 +329,63 @@ var lastDisplayedValue = -1.0;
  * Update function called every frame (performance optimized)
  */
 function onUpdate() {
-    // Access the live camera texture using global.scene.liveTarget
-    var liveCameraTexture = global.scene.liveTarget;
-    
-    if (!liveCameraTexture) {
-        // Camera not ready yet, skip this frame
+    // Check if camera texture is available
+    if (!script.deviceCameraTexture) {
+        // Try to initialize if not already done
+        if (state.frameCount % 60 === 0) {
+            initialize();
+        }
+        state.frameCount++;
         return;
     }
     
     state.frameCount++;
+    var currentTime = getTime();
+    var deltaTime = currentTime - state.lastUpdateTime;
+    state.lastUpdateTime = currentTime;
     
     // Only calculate brightness every N frames (configurable)
     var shouldCalculate = (state.frameCount - state.lastCalculatedFrame) >= script.calculationInterval;
     
     if (shouldCalculate) {
-        // Calculate brightness for current frame
-        var newBrightness = calculateFrameBrightness(liveCameraTexture);
+        // Calculate brightness using ProceduralTextureProvider.getPixels()
+        var newBrightness = calculateFrameBrightness();
         
         // Apply exponential moving average for smoothing
-        if (state.smoothedValue === 0.0) {
+        if (state.smoothedValue === 0.0 && newBrightness > 0.0) {
             state.smoothedValue = newBrightness;
-        } else {
+        } else if (newBrightness > 0.0) {
             state.smoothedValue = state.smoothedValue * (1.0 - script.smoothingFactor) + 
                                    newBrightness * script.smoothingFactor;
         }
         
         state.value = newBrightness;
         state.lastCalculatedFrame = state.frameCount;
+    }
+    
+    // Check if brightness is over threshold
+    var wasOverThreshold = state.isOverThreshold;
+    state.isOverThreshold = state.smoothedValue < script.brightnessThreshold;
+    
+    // Update duration
+    if (state.isOverThreshold) {
+        state.overThresholdDuration += deltaTime;
+    } else {
+        // Reset duration and trigger state when below threshold
+        state.overThresholdDuration = 0.0;
+        state.triggerActive = false;
+        state.hasTriggered = false;
+        // Note: Frame stays visible once triggered, even if condition is no longer met
+    }
+    
+    // Check if trigger should be active (over threshold for too long)
+    var wasTriggerActive = state.triggerActive;
+    state.triggerActive = state.overThresholdDuration > script.triggerDuration;
+    
+    // Trigger once when threshold is exceeded
+    if (state.triggerActive && !wasTriggerActive && !state.hasTriggered) {
+        onBrightnessTrigger();
+        state.hasTriggered = true;
     }
     
     // Update text display if text component is assigned (only when value changes significantly)
@@ -322,15 +404,13 @@ function onUpdate() {
         }
     }
     
-    // Send to backend periodically (not every frame to reduce network traffic)
-    if (script.sendToBackend && (state.frameCount - state.lastSentFrame) >= script.sendInterval) {
-        sendBrightnessToBackend(state.smoothedValue);  // Send smoothed value
-        state.lastSentFrame = state.frameCount;
-    }
-    
     // Optional: Log brightness for debugging
     if (script.enableLogging && state.frameCount % 30 === 0) {
-        print("[BrightnessCalculator] Frame " + state.frameCount + ": Brightness = " + state.smoothedValue.toFixed(4) + " (raw: " + state.value.toFixed(4) + ")");
+        if (script.showPercentage) {
+            print("[BrightnessCalculator] Frame " + state.frameCount + ": Brightness = " + state.smoothedValue.toFixed(2) + "%" + " (raw: " + state.value.toFixed(4) + ")");            
+        } else {
+            print("[BrightnessCalculator] Frame " + state.frameCount + ": Brightness = " + state.smoothedValue.toFixed(4) + " (raw: " + state.value.toFixed(4) + ")");            
+        }
     }
 }
 
@@ -365,3 +445,19 @@ script.api.getBrightnessCategory = function() {
         return "bright";
     }
 };
+
+// Export trigger-related API
+script.api.isOverThreshold = function() {
+    return state.isOverThreshold;
+};
+
+script.api.isTriggerActive = function() {
+    return state.triggerActive;
+};
+
+script.api.getOverThresholdDuration = function() {
+    return state.overThresholdDuration;
+};
+
+// Allow external scripts to override trigger function
+script.api.onBrightnessTrigger = onBrightnessTrigger;
