@@ -1,0 +1,66 @@
+- !<AssetImportMetadata/060d6a5c-4b36-4caf-bf68-858d4a5a5a3a>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> e47ea321-7f19-450a-a653-133de29ed00e
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> e47ea321-7f19-450a-a653-133de29ed00e
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> 02754da5-93a1-4826-9497-2205e2d00b2b
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/02754da5-93a1-4826-9497-2205e2d00b2b>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: cb45c886-372f-4458-8f8a-42c6bffbd204
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    alertFrameObject: false
+    alertSound: false
+    alertSoundVolume: false
+    brightnessThreshold: false
+    calculationInterval: false
+    deviceCameraTexture: false
+    enableLogging: false
+    foveaSize: false
+    maxSamples: false
+    showPercentage: false
+    smoothingFactor: false
+    textComponent: false
+    triggerDuration: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - textComponent: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      deviceCameraTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      showPercentage: false
+      maxSamples: 100
+      calculationInterval: 2
+      smoothingFactor: 0.300000
+      foveaSize: 0.400000
+      brightnessThreshold: 0.500000
+      triggerDuration: !<float> 5.000000
+      enableLogging: false
+      alertFrameObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      alertSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      alertSoundVolume: !<float> 1.000000
+  ScriptTypes:
+    -
+      {}
