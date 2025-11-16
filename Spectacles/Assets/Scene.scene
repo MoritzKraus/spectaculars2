@@ -3511,7 +3511,7 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: |
-    meditate
+    Meditate
 
   Editable: false
   ShowEditingPreview: true
