@@ -556,6 +556,7 @@
   ScriptInputsDefault:
     button: true
     counterText: true
+    disableSound: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -563,6 +564,7 @@
       scannerPrefab: !<reference.ObjectPrefab> c475918d-699f-44b3-bb86-b68c3360300d
       button: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
       counterText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      disableSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     "":
       {}

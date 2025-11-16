@@ -28,6 +28,7 @@
   ScriptInputsHidden:
     button: false
     counterText: false
+    disableSound: false
     scannerPrefab: false
   ScriptTypesHidden:
     {}
@@ -41,6 +42,7 @@
     - scannerPrefab: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
       button: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
       counterText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      disableSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
@@ -48,3 +50,4 @@
     - // @input Asset.ObjectPrefab scannerPrefab
     - // @input AssignableType button
     - // @input Component.Text counterText
+    - '// @input Asset.AudioTrackAsset disableSound {"label":"Disable Sound"}'

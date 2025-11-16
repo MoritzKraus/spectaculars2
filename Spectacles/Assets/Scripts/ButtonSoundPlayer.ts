@@ -35,6 +35,7 @@ export class ButtonSoundPlayer extends BaseScriptComponent {
   @ui.group_end
 
   private audioComponent: AudioComponent;
+  private isPlaying: boolean = false;
 
   onAwake() {
     // Create AudioComponent on this scene object
@@ -46,7 +47,12 @@ export class ButtonSoundPlayer extends BaseScriptComponent {
     if (this.playButton) {
       this.createEvent("OnStartEvent").bind(() => {
         this.playButton.onTriggerUp.add(() => {
-          this.playSound();
+          if (this.isPlaying) {
+            this.pauseSound();
+          } else {
+            this.playSound();
+          }
+          this.isPlaying = !this.isPlaying;
         });
       });
     }
@@ -106,4 +112,3 @@ export class ButtonSoundPlayer extends BaseScriptComponent {
     }
   }
 }
-

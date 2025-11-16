@@ -11,6 +11,11 @@ export class PictureController extends BaseScriptComponent {
   @input
   counterText : Text;
 
+  @input
+  @label("Disable Sound")
+  private disableSound: AudioTrackAsset;
+
+  private audioComponent: AudioComponent;
   private captureCount: number = 0;
   private isCapturingEnabled: boolean = false;
   private readonly MAX_CAPTURES: number = 5;
@@ -26,13 +31,19 @@ export class PictureController extends BaseScriptComponent {
 
   onAwake() {
     PictureController.instance = this;
+    this.audioComponent = this.getSceneObject().createComponent("AudioComponent");
     this.rightHand.onPinchUp.add(this.rightPinchUp);
     this.rightHand.onPinchDown.add(this.rightPinchDown);
     this.leftHand.onPinchUp.add(this.leftPinchUp);
     this.leftHand.onPinchDown.add(this.leftPinchDown);
     this.button.onTriggerUp.add(() => {
-      this.enableCapturing();
-    });
+        // Create a delayed callback event with 2 second delay
+        const delayedEvent = this.createEvent("DelayedCallbackEvent");
+        delayedEvent.reset(32.0); // 2 seconds delay
+        delayedEvent.bind(() => {
+          this.enableCapturing();
+        });
+      });
     if (this.isEditor) {
       this.createEvent("TouchStartEvent").bind(this.editorTest.bind(this));
     } else {
@@ -97,6 +108,11 @@ export class PictureController extends BaseScriptComponent {
 
   public disableCapturing() {
     this.isCapturingEnabled = false;
+    
+    if (this.disableSound && this.audioComponent) {
+      this.audioComponent.audioTrack = this.disableSound;
+      this.audioComponent.play(1);
+    }
   }
 
   public incrementCaptureCount() {

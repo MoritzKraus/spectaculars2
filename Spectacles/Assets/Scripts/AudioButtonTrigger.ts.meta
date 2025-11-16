@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/3dffb6bc-0390-4bb2-a840-402026732603>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 8dcae31f-867f-48fe-9128-d381d86668d2
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 8dcae31f-867f-48fe-9128-d381d86668d2
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 5f060b86-b9d9-4d4f-bb9f-1c0ba6650d68
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/5f060b86-b9d9-4d4f-bb9f-1c0ba6650d68>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: f6e9543b-3330-44cc-a4ed-199012abce76
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audioTrack: false
+    functionName: false
+    targetScript: false
+    triggerButton: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - audioTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      targetScript: !<reference.ScriptComponent> 00000000-0000-0000-0000-000000000000
+      functionName: ""
+      triggerButton: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.AudioTrackAsset audioTrack {"label":"Audio Track"}'
+    - '// @input Component.ScriptComponent targetScript {"label":"Target Script"}'
+    - '// @input string functionName {"label":"Function Name"}'
+    - '// @input AssignableType triggerButton {"label":"Trigger Button"}'
